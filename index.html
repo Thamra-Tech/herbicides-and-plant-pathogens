@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamra Tech - تقرير خبير حول أهمية المبيدات الزراعية ودور المهندس الزراعي في الحقل</title>
+    
+    <!-- مكتبات خارجية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary-color: #8bc34a;
+            --accent-color: #ff9800;
+            --text-color: #333;
+            --light-bg: #f5f9f5;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية ثلاثية الأبعاد */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 15px;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.2; }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* قائمة التنقل */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* بطاقة المحتوى */
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* صفحة المحتوى */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تصميم المحتوى */
+        .chapter {
+            margin-bottom: 40px;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            padding-right: 20px;
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background: rgba(139, 195, 74, 0.2);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .practical-value {
+            background: var(--light-bg);
+            border-right: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .practical-value-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* الجداول */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .custom-table th, .custom-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .custom-table th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .custom-table tr:nth-child(even) {
+            background: rgba(245, 249, 245, 0.5);
+        }
+        
+        /* القوائم */
+        .custom-list {
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding: 8px 0 8px 25px;
+            margin-bottom: 8px;
+        }
+        
+        .custom-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -30px;
+            color: var(--secondary-color);
+        }
+        
+        .numbered-list {
+            counter-reset: item;
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .numbered-list li {
+            position: relative;
+            padding: 8px 0 8px 40px;
+            margin-bottom: 8px;
+            counter-increment: item;
+        }
+        
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: -40px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* البطاقات التفاعلية */
+        .interactive-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .interactive-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content {
+            color: var(--text-color);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الأكورديون */
+        .accordion {
+            margin-bottom: 20px;
+        }
+        
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header:hover {
+            background: var(--primary-dark);
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+        }
+        
+        /* الإحصائيات التفاعلية */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الرسم البياني */
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+            height: 400px;
+        }
+        
+        /* زر البدء */
+        .start-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            text-align: center;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* صفحة الاختبار */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.1);
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background: var(--accent-color);
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .submit-btn:hover {
+            background: #e68900;
+        }
+        
+        /* صفحة النتائج */
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .results-header {
+            margin-bottom: 30px;
+        }
+        
+        .results-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score.pass {
+            color: var(--primary-color);
+        }
+        
+        .score.fail {
+            color: #e53935;
+        }
+        
+        .results-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .result-value.correct {
+            color: var(--primary-color);
+        }
+        
+        .result-value.incorrect {
+            color: #e53935;
+        }
+        
+        .result-label {
+            color: #666;
+        }
+        
+        .review-container {
+            margin-top: 40px;
+            text-align: right;
+        }
+        
+        .review-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .review-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-options {
+            margin-bottom: 15px;
+        }
+        
+        .review-option {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+        
+        .review-option.user-answer {
+            background: rgba(229, 57, 53, 0.1);
+            border-right: 3px solid #e53935;
+        }
+        
+        .review-option.correct-answer {
+            background: rgba(46, 125, 50, 0.1);
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .review-explanation {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+            background: var(--primary-color);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                width: 100%;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .custom-table {
+                font-size: 0.9rem;
+            }
+            
+            .custom-table th, .custom-table td {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* تأثيرات الحركة */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد للبطاقات */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(5deg);
+        }
+        
+        /* زر التمرير للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* الأيقونات المتحركة */
+        .animated-icon {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+                    .articles:hover{
+            color: #e0e0e0;
+        }
+        .articles a:hover{
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية ثلاثية الأبعاد -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="card-3d">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Thamra Tech</h1>
+            </div>
+            <p style="text-align: center !important;" class="subtitle">تقرير خبير حول أهمية المبيدات الزراعية ودور المهندس الزراعي في الحقل</p>
+            <p style="text-align: center !important; font-weight: bold;" class="subtitle">Made By Ahmed Tawheed</p>
+
+        </header>
+        
+        <!-- قائمة التنقل -->
+        <nav>
+            <div class="nav-tab active" onclick="showPage('home')">
+                <i class="fas fa-home"></i> الرئيسية
+            </div>
+            <div class="nav-tab" onclick="showPage('content')">
+                <i class="fas fa-book"></i> المحتوى العلمي
+            </div>
+            <div class="nav-tab" onclick="showPage('quiz')">
+                <i class="fas fa-question-circle"></i> الاختبار
+            </div>
+            <div style="text-decoration: none; color: #005005; transition: 0.3s linear;" class="nav-tab articles">
+              <a style="text-decoration: none; color: #84ff00; transition: 0.3s linear;" href="https://ahmadtawheed.github.io/Library-of-agricultural-articles-thamra/"> <i class="fas fa-paperclip"></i> مقالات </a> 
+            </div>
+        </nav>
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home-page" class="content-page active">
+            <div class="content-card fade-in">
+                <h2>مرحباً بك في منصة Thamra Tech</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    يقدم هذا التقرير تحليلاً شاملاً لدور المبيدات الزراعية، مع التركيز على مبيدات الأعشاب ومبيدات الأمراض النباتية، ويهدف إلى تسليط الضوء على الأهمية الحيوية لهذه المعرفة للمهندس الزراعي في الميدان.
+                </p>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    يتجاوز التقرير مجرد وصف المنتجات، ليغوص في الأسس العلمية، وآليات العمل، والجوانب الاقتصادية، والمخاطر البيئية، ليكون بمثابة مرجع أساسي يساعد المهندس الزراعي على اتخاذ قرارات مستنيرة وعملية.
+                </p>
+                
+                <!-- الإحصائيات التفاعلية -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">خسائر المحاصيل الرئيسية بسبب مسببات الأمراض والآفات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-value">220 مليار</div>
+                        <div class="stat-label">دولار أمريكي قيمة الخسائر الاقتصادية السنوية العالمية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="stat-value">IPM</div>
+                        <div class="stat-label">الإدارة المتكاملة للآفات كإطار عمل</div>
+                    </div>
+                </div>
+                
+                <!-- الرسم البياني -->
+                <div class="chart-container">
+                    <canvas id="pestsChart"></canvas>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">ماذا نقدم في منصة Thamra Tech؟</h3>
+                    <ul class="custom-list">
+                        <li>دراسة شاملة لمبيدات الأعشاب وتصنيفها</li>
+                        <li>فهم عميق لمبيدات الأمراض النباتية</li>
+                        <li>استراتيجيات الإدارة المتكاملة للآفات</li>
+                        <li>طرق المكافحة الوقائية والزراعية</li>
+                        <li>المكافحة الحيوية والفيزيائية</li>
+                        <li>قواعد ذهبية للمهندس الزراعي في الحقل</li>
+                    </ul>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                    <button class="start-btn" onclick="showPage('content')">
+                        <i class="fas fa-book-open"></i> استعراض المحتوى
+                    </button>
+                    <button class="start-btn" onclick="showPage('quiz')">
+                        <i class="fas fa-play"></i> بدء الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة المحتوى العلمي -->
+        <div id="content-page" class="content-page">
+            <!-- مقدمة: أهمية المعرفة العلمية والتطبيق العملي -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-microscope"></i> مقدمة: أهمية المعرفة العلمية والتطبيق العملي
+                </h2>
+                
+                <p>
+                    يقدم هذا التقرير تحليلاً شاملاً لدور المبيدات الزراعية، مع التركيز على مبيدات الأعشاب ومبيدات الأمراض النباتية، ويهدف إلى تسليط الضوء على الأهمية الحيوية لهذه المعرفة للمهندس الزراعي في الميدان. يتجاوز التقرير مجرد وصف المنتجات، ليغوص في الأسس العلمية، وآليات العمل، والجوانب الاقتصادية، والمخاطر البيئية، ليكون بمثابة مرجع أساسي يساعد المهندس الزراعي على اتخاذ قرارات مستنيرة وعملية.
+                </p>
+                
+                <div class="practical-value">
+                    <div class="practical-value-title">
+                        <i class="fas fa-lightbulb"></i> هدف التقرير
+                    </div>
+                    <p>
+                        يهدف هذا العمل إلى تزويد المهندس الزراعي بأداة معرفية شاملة تمكنه من فهم أسس المبيدات الزراعية (مبيدات الأعشاب والأمراض النباتية)، وكيفية اختيارها واستخدامها بفعالية وأمان. يتناول التقرير جميع العناوين المحددة في الاستعلام، من الأضرار الاقتصادية والأسس العلمية إلى خصائص المبيدات الفردية وتطبيقاتها العملية.
+                    </p>
+                </div>
+                
+                <!-- البطاقات التفاعلية -->
+                <div class="stats-container">
+                    <div class="interactive-card" onclick="showSection('herbicides')">
+                        <div class="card-icon"><i class="fas fa-spa"></i></div>
+                        <div class="card-title">مبيدات الأعشاب</div>
+                        <div class="card-content">التصنيف والاستخدام والآليات</div>
+                    </div>
+                    <div class="interactive-card" onclick="showSection('fungicides')">
+                        <div class="card-icon"><i class="fas fa-virus"></i></div>
+                        <div class="card-title">مبيدات الأمراض النباتية</div>
+                        <div class="card-content">المبيدات الفطرية والبكتيرية</div>
+                    </div>
+                    <div class="interactive-card" onclick="showSection('conclusion')">
+                        <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
+                        <div class="card-title">دليل المهندس الزراعي</div>
+                        <div class="card-content">التطبيق العملي في الحقل</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الجزء الأول: مبيدات الأعشاب -->
+            <div class="content-card fade-in" id="herbicides">
+                <h2 class="chapter-title">
+                    <i class="fas fa-spa"></i> الجزء الأول: مبيدات الأعشاب
+                </h2>
+                
+                <!-- الفصل الأول: مدخل إلى علوم الأعشاب الضارة وطرق مكافحتها -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-book-open"></i> الفصل الأول: مدخل إلى علوم الأعشاب الضارة وطرق مكافحتها
+                    </h3>
+                    
+                    <!-- مقدمة: تعريف الأعشاب الضارة وأهمية مكافحتها -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">مقدمة: تعريف الأعشاب الضارة وأهمية مكافحتها</h4>
+                        <p>
+                            تُعرف الأعشاب الضارة بأنها أي نبات ينمو في مكان أو زمان غير مرغوب فيه، حيث ينافس المحصول الرئيسي على الموارد الأساسية مما يؤثر سلبًا على إنتاجيته. تُعد مكافحة الأعشاب الضارة حجر الزاوية في الإدارة الزراعية الناجحة، نظرًا لتأثيرها الكبير على الغلة النهائية للمحاصيل وجودتها.
+                        </p>
+                    </div>
+                    
+                    <!-- الأضرار الاقتصادية للأعشاب الضارة -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">الأضرار الاقتصادية للأعشاب الضارة</h4>
+                        <p>
+                            يمكن أن تتسبب الأعشاب الضارة في خسائر اقتصادية فادحة تتجاوز المنافسة المباشرة على الموارد. تشير الأبحاث إلى أن الخسائر السنوية في محصولي الذرة وفول الصويا وحدهما قد تصل إلى 43 مليار دولار في الولايات المتحدة وكندا في حالة ترك الأعشاب الضارة دون مكافحة. هذا الرقم المذهل يعكس مدى جدية التهديد الذي تشكله هذه النباتات.
+                        </p>
+                        <p>
+                            تتنافس الأعشاب الضارة مع المحاصيل على ضوء الشمس، والرطوبة، والمغذيات في التربة، مما يؤدي إلى انخفاض حاد في الغلة يمكن أن يصل إلى 52% في الذرة و 49.5% في فول الصويا.
+                        </p>
+                        <p>
+                            بالإضافة إلى الخسائر المباشرة في الغلة، تزيد الأعشاب الضارة من التكاليف التشغيلية للمزارعين، حيث تتطلب جهودًا يدوية وميكانيكية مكثفة لإزالتها، وتزداد هذه التكاليف كلما زادت كثافة الإصابة. علاوة على ذلك، يمكن أن تؤثر الأعشاب على جودة المنتج النهائي، مما يقلل من قيمته التسويقية.
+                        </p>
+                        <p>
+                            تعتبر الأعشاب الضارة أيضًا مضيفًا للعديد من الآفات الحشرية والأمراض النباتية التي تنتقل بدورها إلى المحصول الرئيسي، مما يتسبب في مشاكل أكثر خطورة ويتطلب نفقات إضافية لمكافحة الآفات والأمراض.
+                        </p>
+                        <div class="practical-value">
+                            <div class="practical-value-title">
+                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                            </div>
+                            <p>
+                                من هذا المنطلق، يجب على المهندس الزراعي أن ينظر إلى ميزانية مكافحة الأعشاب ليس كتكلفة زائدة، بل كاستثمار ضروري يمنع خسائر فادحة. تشير البيانات إلى أن زيادة تكاليف المبيدات لمكافحة الأعشاب المقاومة للجلايفوسيت في أونتاريو، كندا، أدت إلى تقليل الخسائر في المحصول بنسبة 95%. وهذا يوضح أن التخطيط الفعال لإدارة الأعشاب يساهم مباشرة في زيادة صافي الربح.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- طرق مكافحة الأعشاب الضارة -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">طرق مكافحة الأعشاب الضارة</h4>
+                        <p>
+                            تتعدد طرق مكافحة الأعشاب الضارة لتشمل مجموعة من الممارسات المتكاملة التي تهدف إلى تقليل تأثيرها على المحاصيل.
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>المكافحة الوقائية (Preventive Control)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تعتمد هذه الطريقة على منع دخول الأعشاب الضارة إلى الحقل أو منعها من التكاثر. تشمل الممارسات الوقائية استخدام بذور خالية من بذور الأعشاب الضارة، وتنظيف المعدات الزراعية بين الحقول لتجنب نقل البذور، واستخدام سماد عضوي معالج حرارياً لقتل بذور الأعشاب. تعتبر هذه الطريقة هي الأكثر أهمية على المدى الطويل في إدارة الحشائش.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>المكافحة الحيوية (Biological Control)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تستخدم هذه الطريقة عوامل حية طبيعية للقضاء على الأعشاب الضارة أو التحكم في نموها. من أمثلة العوامل الحيوية المستخدمة حيوانات الرعي، أو الحشرات التي تتغذى على الأعشاب، أو حتى الكائنات الدقيقة مثل الفطريات والبكتيريا التي تصيبها.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>المكافحة الفيزيائية/الميكانيكية (Physical/Mechanical Control)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تتضمن هذه الطريقة الإزالة اليدوية أو الآلية للأعشاب. من الممارسات الشائعة:
+                                        </p>
+                                        <ul class="custom-list">
+                                            <li>الشد اليدوي والعزق: إزالة الأعشاب الضارة يدويًا أو باستخدام أدوات بسيطة.</li>
+                                            <li>القص (Mowing): يؤدي القص إلى إبطاء إنتاج بذور الأعشاب.</li>
+                                            <li>الحرث الجيد: يساعد في منع نمو الأعشاب قبل الزراعة.</li>
+                                            <li>التغطية (Mulching): تغطية التربة بمواد عضوية أو بلاستيكية لمنع بذور الأعشاب من الإنبات.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>المكافحة الكيميائية (Chemical Control)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تعتمد على استخدام مبيدات الأعشاب (Herbicides) للقضاء على الأعشاب. تُعد هذه الطريقة الأكثر فعالية وسرعة، ولكنها تتطلب فهمًا دقيقًا للمبيدات المستخدمة.
+                                        </p>
+                                        <p>
+                                            يتم تقسيم المكافحة الكيميائية بناءً على توقيت استخدامها:
+                                        </p>
+                                        <ul class="custom-list">
+                                            <li>ما قبل الزراعة (Pre-plant): تستخدم قبل زراعة المحصول.</li>
+                                            <li>ما قبل الإنبات (Pre-emergence): تستخدم بعد زراعة البذور وقبل إنبات المحصول والأعشاب. هذه المبيدات تتطلب عادةً هطول الأمطار أو الري للتفعيل.</li>
+                                            <li>بعد الإنبات (Post-emergence): تستخدم بعد إنبات المحصول والأعشاب.</li>
+                                        </ul>
+                                        <div class="practical-value">
+                                            <div class="practical-value-title">
+                                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                            </div>
+                                            <p>
+                                                تُعد هذه الطرق المتعددة جزءًا من نهج الإدارة المتكاملة للآفات (IPM). يجب على المهندس الزراعي أن يدمج هذه الأساليب المختلفة لإنشاء خطة مكافحة فعالة ومستدامة. على سبيل المثال، يمكن أن يقلل الحرث الجيد من ضغط الأعشاب قبل استخدام المبيدات، مما يقلل من الحاجة إلى كميات كبيرة من المبيد ويحد من المخاطر البيئية.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- تصنيف مبيدات الأعشاب -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">تصنيف مبيدات الأعشاب</h4>
+                        <p>
+                            تُصنف مبيدات الأعشاب بناءً على عدة معايير لضمان اختيار المنتج الأنسب لكل حالة:
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>حسب أنواع الأعشاب التي يكافحها المبيد</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <ul class="custom-list">
+                                            <li><strong>مبيدات اختيارية (Selective Herbicides):</strong> تستهدف أنواعًا معينة من الأعشاب (مثل عريضة الأوراق أو رفيعة الأوراق) دون الإضرار بالمحصول الرئيسي. تعتمد فعاليتها على آليات فسيولوجية موجودة فقط في الأعشاب المستهدفة.</li>
+                                            <li><strong>مبيدات غير اختيارية/عامة (Non-selective Herbicides):</strong> تقضي على كل أنواع النباتات التي تلامسها. تستخدم هذه المبيدات في الأراضي البور أو قبل الزراعة.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>حسب طريقة تأثير المبيد (Mode of Action)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <ul class="custom-list">
+                                            <li><strong>مبيدات الملامسة (Contact Herbicides):</strong> تقتل الأجزاء التي تلامسها فقط من النبات. لا تنتقل هذه المبيدات داخل النبات، وتسبب أضرارًا مرئية خلال ساعات من التطبيق.</li>
+                                            <li><strong>مبيدات جهازية (Systemic Herbicides):</strong> تنتقل داخل عصارة النبات بعد امتصاصها عبر الأوراق أو الجذور، وتصل إلى جميع أجزاء النبات، بما في ذلك الأنسجة المولدة في الجذور والساق. هذه المبيدات تعمل ببطء وتظهر آثارها خلال عدة أيام أو أسابيع.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>حسب المجموعة الكيميائية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تُصنف المبيدات أيضًا بناءً على تركيبها الكيميائي، حيث تشترك المبيدات ضمن المجموعة الواحدة في آلية عمل متشابهة. من المهم للغاية للمهندس الزراعي أن يفهم هذه الآليات، وليس فقط الاسم التجاري للمبيد، لتجنب مشاكل مقاومة الأعشاب.
+                                        </p>
+                                        <p>
+                                            ملخص أهم المجموعات الكيميائية وآلية تأثيرها:
+                                        </p>
+                                        <ul class="custom-list">
+                                            <li><strong>منظمات النمو الهرمونية (Auxin Growth Regulators):</strong> مثل 2,4-D وديكامبا. تسبب نموًا غير متحكم به وتشويهًا في الأوراق والسيقان.</li>
+                                            <li><strong>مثبطات الأحماض الأمينية (Amino Acid Inhibitors):</strong> مثل الجلايفوسيت. تعمل على إيقاف إنتاج الأحماض الأمينية الأساسية في النبات، مما يؤدي إلى موته ببطء.</li>
+                                            <li><strong>مدمرات أغشية الخلايا (Cell Membrane Destroyers):</strong> مثل الديكوات. تسبب تدميرًا سريعًا لأغشية الخلايا النباتية، وتظهر آثارها خلال ساعات.</li>
+                                            <li><strong>مثبطات نمو السيقان (Shoot Inhibitors):</strong> مثل ميتولاكلور. تستخدم في التربة لمنع نمو الأعشاب الصغيرة بعد إنباتها.</li>
+                                        </ul>
+                                        <div class="practical-value">
+                                            <div class="practical-value-title">
+                                                <i class="fas fa-exclamation-triangle"></i> تحذير
+                                            </div>
+                                            <p>
+                                                تطور مقاومة الأعشاب هو نتيجة مباشرة للاعتماد المفرط على مبيدات ذات آلية عمل واحدة. فمثلاً، أدت فعالية الجلايفوسيت في البداية إلى استخدامه على نطاق واسع، مما أدى إلى ظهور سلالات من الأعشاب الضارة المقاومة لهذه المادة. لهذا السبب، من الضروري للمهندس الزراعي أن يخطط لبرامج رش تعتمد على التناوب بين المبيدات التي تنتمي إلى مجموعات كيميائية مختلفة وآليات عمل متنوعة، مما يقلل الضغط على الأعشاب ويؤخر ظهور المقاومة.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- استمرارية مبيدات الأعشاب في التربة -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">استمرارية مبيدات الأعشاب في التربة</h4>
+                        <p>
+                            يُعد فهم استمرارية المبيدات في التربة أمرًا بالغ الأهمية لتجنب تضرر المحاصيل اللاحقة. يُعبر عن هذه الاستمرارية بمفهوم عمر النصف (Half-life)، وهو الوقت اللازم لتحلل 50% من الكمية الأصلية للمبيد في التربة.
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>ثباتية وآلية تحطم مبيدات الأعشاب المستخدمة في التربة</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تتأثر استمرارية المبيدات في التربة بعدة عوامل رئيسية:
+                                        </p>
+                                        <ul class="custom-list">
+                                            <li><strong>خصائص التربة:</strong> تؤثر درجة حموضة التربة (pH) ونوعها على معدل التحلل. على سبيل المثال، يتحلل الأترازين بشكل أسرع في التربة ذات درجة الحموضة العالية.</li>
+                                            <li><strong>الظروف البيئية:</strong> تبطئ درجات الحرارة الباردة والجفاف من معدل تحلل المبيدات.</li>
+                                            <li><strong>النشاط الميكروبي:</strong> يُعد التحلل البيولوجي بواسطة الكائنات الحية الدقيقة، مثل البكتيريا والفطريات، أحد أهم آليات تحطم المبيدات في التربة.</li>
+                                            <li><strong>الجسيمات البلاستيكية الدقيقة (Microplastics):</strong> يمكن أن تحتجز هذه الجسيمات المبيدات في التربة، مما يقلل من توافرها للنباتات ويزيد من عمر النصف، وبالتالي prolonging its persistence in the environment.</li>
+                                        </ul>
+                                        <div class="practical-value">
+                                            <div class="practical-value-title">
+                                                <i class="fas fa-exclamation-triangle"></i> تحذير
+                                            </div>
+                                            <p>
+                                                يجب على المهندس الزراعي أن يدرك أن بعض المبيدات، مثل الأترازين الذي يمتلك عمر نصف يتراوح بين 3 إلى 6 أشهر، قد لا يتحلل بالكامل قبل زراعة المحصول التالي. إذا تم رش كمية كبيرة من المبيد في عام واحد، يمكن أن تتبقى كميات منه في التربة في العام التالي، مما قد يسبب ضررًا للمحاصيل الحساسة. هذا ما يُعرف بـ"التأثير المتبقي" (Carry-over). كما أن الرش السنوي المتكرر يمكن أن يؤدي إلى "تراكم" المبيد في التربة، حيث تضاف كمية جديدة إلى البقايا القديمة، مما يزيد من التركيز الكلي ويجعل التربة غير صالحة لزراعة بعض المحاصيل لفترة طويلة.
+                                            </p>
+                                        </div>
+                                        <p>
+                                            لهذا السبب، يجب على المهندس الزراعي أن يختار المبيدات بعناية بناءً على خطة تناوب المحاصيل، وأن يراعي عمر النصف للمبيد لتجنب التأثير السمي على المحاصيل اللاحقة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الثاني: مبيدات الأعشاب عريضة الأوراق -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-leaf"></i> الفصل الثاني: مبيدات الأعشاب عريضة الأوراق
+                    </h3>
+                    
+                    <p>
+                        تُعد مبيدات الأعشاب عريضة الأوراق أدوات حاسمة في حماية محاصيل الحبوب (ذوات الفلقة الواحدة) مثل القمح، والشعير، والشوفان، والذرة، من منافسة الأعشاب الضارة عريضة الأوراق (ذوات الفلقتين).
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: 2,4-D (حمض 2,4-ثنائي كلورو فينوكسي الأسيتيك)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>المجموعة الكيميائية:</strong> ينتمي إلى مجموعة منظمات النمو الهرمونية (Phenoxyaliphatic Acids).</li>
+                                        <li><strong>التركيب:</strong> حمض عضوي.</li>
+                                        <li><strong>الصفات الفيزيائية:</strong> مبيد جهازي اختياري، يمتص عن طريق المجموع الخضري.</li>
+                                        <li><strong>السمية للثدييات:</strong> يصنف على أنه ذو سمية معتدلة للثدييات والطيور، وسمية خفيفة للأسماك.</li>
+                                        <li><strong>مجال الاستخدام:</strong> يستخدم على نطاق واسع في مكافحة الأعشاب عريضة الأوراق في المحاصيل العشبية (مثل الذرة، والقمح، والمراعي).</li>
+                                        <li><strong>تأثيره:</strong> يعمل كمنظم نمو اصطناعي، يسبب نموًا غير متحكم به وتشويهًا في الأوراق والسيقان، مما يؤدي إلى موت النبات.</li>
+                                        <li><strong>إمكانية الخلط:</strong> قابل للمزج مع مبيدات الأعشاب الأخرى والمبيدات الفطرية الجهازية والأسمدة الورقية.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: MCPA (ميكاب)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>المجموعة الكيميائية:</strong> ينتمي أيضًا إلى مجموعة منظمات النمو الهرمونية.</li>
+                                        <li><strong>الاستخدام:</strong> يستخدم لمكافحة الأعشاب عريضة الأوراق في محاصيل مثل القمح والشعير.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الثالث: مبيدات الأعشاب رفيعة الأوراق -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-seedling"></i> الفصل الثالث: مبيدات الأعشاب رفيعة الأوراق
+                    </h3>
+                    
+                    <p>
+                        تُستخدم هذه المبيدات خصيصًا لمكافحة الأعشاب النجيلية أو رفيعة الأوراق، خاصة في محاصيل الخضروات والفواكه التي قد تتأثر بالمبيدات التي تستهدف الأعشاب عريضة الأوراق.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: Clethodim (كليثوديم)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>الاسم العام:</strong> كليثوسوبر.</li>
+                                        <li><strong>المجموعة الكيميائية:</strong> ينتمي إلى مجموعة (Cyclohexenone oxime).</li>
+                                        <li><strong>التركيب والصفات الفيزيائية:</strong> (لا يوجد تفصيل محدد في المصادر).</li>
+                                        <li><strong>مجال الاستخدام:</strong> مبيد جهازي اختياري يستخدم لمكافحة الأعشاب النجيلية الحولية والمعمرة في مجموعة واسعة من المحاصيل مثل البصل، والثوم، والطماطم، والبطاطا، والفاصوليا.</li>
+                                        <li><strong>تأثيره:</strong> يعمل بشكل جهازي، حيث ينتقل بسرعة من الأوراق إلى الجذور وباقي أجزاء النبات للقضاء عليه بالكامل.</li>
+                                        <li><strong>إمكانية الخلط:</strong> (لا يوجد تفصيل محدد).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: Fluazifop-p-butyl (أوبترا)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>الاسم العام:</strong> أوبترا.</li>
+                                        <li><strong>الخصائص:</strong> مبيد جهازي اختياري، يتميز بامتصاصه السريع عن طريق الأوراق.</li>
+                                        <li><strong>مجال الاستخدام:</strong> ذو فعالية عالية في مكافحة الأعشاب النجيلية الحولية والمعمرة في محاصيل مثل الفول، والملفوف، والجزر، والفواكه، ونباتات الزينة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الرابع: مبيدات الأعشاب العامة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-bomb"></i> الفصل الرابع: مبيدات الأعشاب العامة
+                    </h3>
+                    
+                    <p>
+                        تُعرف هذه المبيدات بأنها غير اختيارية، أي أنها تقضي على جميع أنواع النباتات التي تلامسها. تُستخدم عادة في الأراضي البور أو حول المحاصيل المعمرة.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: Glyphosate (جلايفوسيت)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>المجموعة الكيميائية:</strong> ينتمي إلى مجموعة مثبطات الأحماض الأمينية (Amino acid inhibitor).</li>
+                                        <li><strong>الاسم العام:</strong> راوند أب، جلايسك.</li>
+                                        <li><strong>التركيب:</strong> حمض عضوي يحمل الاسم الكيميائي N-(phosphonomethyl) glycine.</li>
+                                        <li><strong>الصفات الفيزيائية:</strong> مادة صلبة بلورية بيضاء اللون، عديمة الرائحة، وقابلة للذوبان في الماء.</li>
+                                        <li><strong>السمية للثدييات:</strong> يعتبر ذا سمية منخفضة نسبيًا للحيوانات.</li>
+                                        <li><strong>مجال الاستخدام:</strong> يستخدم على نطاق واسع في الأراضي غير المزروعة، بين أشجار الفاكهة، وقبل زراعة المحاصيل الحقلية.</li>
+                                        <li><strong>تأثيره:</strong> مبيد جهازي عام، ينتقل عبر عصارة النبات من الأوراق إلى الأجزاء النشطة مثل الجذور. يعمل على تثبيط إنزيمات إنتاج الأحماض الأمينية، مما يمنع نمو النبات ويؤدي إلى موته ببطء.</li>
+                                        <li><strong>إمكانية الخلط:</strong> (لا يوجد تفصيل محدد).</li>
+                                    </ul>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-info-circle"></i> معلومات إضافية
+                                        </div>
+                                        <p>
+                                            تُعد قصة الجلايفوسيت مثالاً كلاسيكيًا على كيفية تحول الفعالية إلى مشكلة. نظرًا لفعاليته العالية، وتكلفته المنخفضة، وهامش الأمان الواسع نسبيًا، أصبح الجلايفوسيت المبيد الأكثر استخدامًا عالميًا. هذا الاعتماد المفرط أدى إلى ضغط انتقائي كبير على الأعشاب الضارة، مما أدى إلى ظهور سلالات مقاومة للجلايفوسيت. هذه الظاهرة تؤكد على ضرورة أن يفهم المهندس الزراعي أن فعالية أي مبيد قد تكون سببًا في مشكلة المقاومة على المدى الطويل، مما يؤكد على أهمية التخطيط لبرامج تناوب تعتمد على مبيدات ذات آليات عمل مختلفة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الخامس: مبيدات الأعشاب الانتخابية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-filter"></i> الفصل الخامس: مبيدات الأعشاب الانتخابية
+                    </h3>
+                    
+                    <p>
+                        تختلف مبيدات الأعشاب الانتخابية عن المبيدات العامة في أنها مصممة لاستهداف مجموعة محددة من الأعشاب الضارة دون الإضرار بالمحصول. تعتمد هذه الانتقائية على آليات فسيولوجية وكيميائية دقيقة في النبات المستهدف، أو على طريقة التطبيق نفسها.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>أمثلة على المبيدات الانتخابية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>Triclopyr (تريكلوبر):</strong> مبيد اختياري يستخدم لمكافحة الأعشاب عريضة الأوراق، دون أن يسبب ضررًا للأعشاب النجيلية.</li>
+                                        <li><strong>Quizalofop (كويزالوفوب):</strong> مبيد اختياري يستهدف الأعشاب النجيلية فقط، ويستخدم في الحقول التي تحتوي على نباتات عريضة الأوراق.</li>
+                                    </ul>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-exclamation-triangle"></i> تحذير
+                                        </div>
+                                        <p>
+                                            ومع ذلك، يجب على المهندس الزراعي أن يدرك أن "الانتقائية" ليست مطلقة. يمكن أن يؤدي الاستخدام غير المناسب أو التوقيت الخاطئ إلى أضرار جسيمة للمحصول. فمثلاً، يمكن أن تتسبب مبيدات مثل 2,4-D أو ديكامبا في تشوهات وأضرار لمحاصيل حساسة مثل القطن إذا تم رشها في ظروف جوية غير مناسبة تؤدي إلى انجراف الرذاذ إلى الحقول المجاورة. هذا يؤكد أن فعالية المبيد لا تقتصر على خصائصه الكيميائية، بل تعتمد أيضًا على مهارة المهندس الزراعي في التطبيق.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل السادس: مبيدات أعشاب ما قبل الزراعة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-clock"></i> الفصل السادس: مبيدات أعشاب ما قبل الزراعة
+                    </h3>
+                    
+                    <p>
+                        تُستخدم هذه المبيدات لإنشاء حاجز كيميائي في التربة لمنع إنبات الأعشاب الضارة. تعتمد فعاليتها بشكل كبير على الظروف البيئية في وقت التطبيق.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: Pendimethalin (بنديميثالين)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>الاسم العام:</strong> ستومب.</li>
+                                        <li><strong>الخصائص:</strong> مبيد اختياري جهازي، يعمل بالملامسة ويمتص عن طريق الأوراق.</li>
+                                        <li><strong>مجال الاستخدام:</strong> يستخدم لمكافحة الأعشاب الحولية وبعض الأعشاب عريضة الأوراق.</li>
+                                        <li><strong>التفعيل:</strong> يتطلب هذا المبيد وجود رطوبة (من المطر أو الري) لتفعيله، حيث يتم امتصاصه عبر الجذور. إذا لم تتوفر الرطوبة، سيفقد المبيد فعاليته.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيد: Metolachlor (ميتولاكلور)</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>الاسم العام:</strong> دوال.</li>
+                                        <li><strong>الخصائص:</strong> مبيد اختياري، يمتص عن طريق الساق.</li>
+                                        <li><strong>مجال الاستخدام:</strong> يستخدم لمكافحة الأعشاب الحولية وبعض الأعشاب عريضة الأوراق في محاصيل مثل الذرة والطماطم والبطاطا.</li>
+                                    </ul>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                        </div>
+                                        <p>
+                                            فهم أن "التوقيت هو كل شيء" هو جوهر استخدام هذه المبيدات. إذا تم رش هذه المبيدات في ظروف جافة، فإنها لن تتمكن من الوصول إلى منطقة نمو الجذور، مما يؤدي إلى عدم فعاليتها وفقدان الحماية اللازمة للمحصول. لذلك، يجب على المهندس الزراعي أن يخطط للتطبيق بناءً على توقعات الطقس أو توقيت الري لضمان التفعيل الأمثل للمبيد.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الجداول -->
+                <div class="subsection">
+                    <h4 class="subsection-title">جداول ملخصة</h4>
+                    
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>المبيد (الاسم العام)</th>
+                                <th>المجموعة الكيميائية</th>
+                                <th>آلية العمل</th>
+                                <th>طريقة الانتقال</th>
+                                <th>نوع الأعشاب المستهدفة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2,4-D</td>
+                                <td>منظمات النمو الهرمونية</td>
+                                <td>النمو غير المتحكم به</td>
+                                <td>جهازي (Systemic)</td>
+                                <td>عريضة الأوراق</td>
+                            </tr>
+                            <tr>
+                                <td>Glyphosate</td>
+                                <td>مثبطات الأحماض الأمينية</td>
+                                <td>تثبيط إنزيمات إنتاج الأحماض الأمينية</td>
+                                <td>جهازي (Systemic)</td>
+                                <td>عام (Non-selective)</td>
+                            </tr>
+                            <tr>
+                                <td>Clethodim</td>
+                                <td>Cyclohexenone oxime</td>
+                                <td>(غير محدد)</td>
+                                <td>جهازي (Systemic)</td>
+                                <td>رفيعة الأوراق</td>
+                            </tr>
+                            <tr>
+                                <td>Pendimethalin</td>
+                                <td>Dinitroanilines</td>
+                                <td>مثبطات نمو الجذور/السيقان</td>
+                                <td>جهازي/ملامسة (Systemic/Contact)</td>
+                                <td>حولية ورفيعة الأوراق</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>المبيد (الاسم العام)</th>
+                                <th>المجموعة الكيميائية</th>
+                                <th>عمر النصف التقريبي</th>
+                                <th>العوامل المؤثرة على التحلل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Atrazine</td>
+                                <td>Triazine</td>
+                                <td>3-6 أشهر</td>
+                                <td>درجة الحرارة، الرطوبة، درجة الحموضة في التربة</td>
+                            </tr>
+                            <tr>
+                                <td>Glyphosate</td>
+                                <td>مشتقات الجلايسيني</td>
+                                <td>يتحلل بسرعة في التربة</td>
+                                <td>النشاط الميكروبي، نوع التربة، درجة الحرارة</td>
+                            </tr>
+                            <tr>
+                                <td>Pendimethalin</td>
+                                <td>Dinitroanilines</td>
+                                <td>10-15 أسبوع</td>
+                                <td>النشاط الميكروبي، درجة الحرارة، الرطوبة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- الجزء الثاني: مبيدات الأمراض النباتية -->
+            <div class="content-card fade-in" id="fungicides">
+                <h2 class="chapter-title">
+                    <i class="fas fa-virus"></i> الجزء الثاني: مبيدات الأمراض النباتية
+                </h2>
+                
+                <!-- الفصل الأول: الأمراض النباتية وطرق مكافحتها -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-book-open"></i> الفصل الأول: الأمراض النباتية وطرق مكافحتها
+                    </h3>
+                    
+                    <!-- مقدمة: تعريف المرض النباتي -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">مقدمة: تعريف المرض النباتي</h4>
+                        <p>
+                            يُعرَّف المرض النباتي بأنه أي حالة غير طبيعية في النبات ناتجة عن عوامل حية (معدية) مثل الفطريات، البكتيريا، أو الفيروسات، أو عوامل غير حية (فسيولوجية) مثل نقص العناصر الغذائية أو الإجهاد البيئي.
+                        </p>
+                    </div>
+                    
+                    <!-- الأضرار الاقتصادية للأمراض النباتية -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">الأضرار الاقتصادية للأمراض النباتية</h4>
+                        <p>
+                            تشكل الأمراض النباتية تهديدًا خطيرًا للأمن الغذائي العالمي. تشير التقديرات إلى أن مسببات الأمراض والآفات تتسبب في خسائر تصل إلى 40% من الغلة في المحاصيل الرئيسية مثل القمح، والأرز، والذرة، مما يؤدي إلى خسائر اقتصادية سنوية عالمية تقدر بحوالي 220 مليار دولار أمريكي. تتسبب الأمراض في انخفاض مباشر في الغلة والجودة، بالإضافة إلى زيادة التكاليف المباشرة لمكافحتها.
+                        </p>
+                        <p>
+                            يمكن للأمراض النباتية أن يكون لها آثار كارثية، كما يتضح من مجاعة البطاطس الأيرلندية عام 1845، التي كانت ناتجة عن مرض اللفحة المتأخرة. هذا المثال التاريخي يؤكد على أن عمل المهندس الزراعي في إدارة الأمراض هو جزء من جهد عالمي أكبر لضمان الأمن الغذائي والاستقرار المجتمعي.
+                        </p>
+                    </div>
+                    
+                    <!-- أعراض الأمراض النباتية -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">أعراض الأمراض النباتية</h4>
+                        <p>
+                            يُعد التشخيص الصحيح لأعراض الأمراض الخطوة الأولى نحو المكافحة الفعالة. تتنوع الأعراض التي تظهر على النباتات المريضة:
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>تغير اللون</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>تظهر على شكل اصفرار، أو بقع ملونة، أو تبرقش على الأوراق.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>التموت الموضعي (Necrosis)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>موت الأنسجة النباتية في مناطق محددة. تشمل هذه الأعراض:</p>
+                                        <ul class="custom-list">
+                                            <li><strong>اللفحة (Blight):</strong> موت سريع ومفاجئ للأنسجة.</li>
+                                            <li><strong>سقوط البادرات (Damping-off):</strong> موت البادرات الصغيرة بعد الإنبات.</li>
+                                            <li><strong>الأنثراكنوز (Anthracnose):</strong> بقع داكنة غائرة على الأوراق والسيقان والثمار.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الذبول (Wilting)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>فقدان النبات لقوته نتيجة لانسداد الأوعية الناقلة للماء، مما يؤدي إلى عدم قدرة النبات على امتصاص الماء الكافي. يمكن أن تسببه الفطريات أو البكتيريا.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>التعفن (Rot)</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>تحلل الأنسجة النباتية، ويمكن أن يكون طريًا (Soft rot) حيث تصبح الأنسجة مائية ولينة، أو جافًا (Dry rot) حيث تجف الأنسجة وتتحلل.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>اضطرابات في نمو الأنسجة</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <ul class="custom-list">
+                                            <li><strong>زيادة النمو (Hyperplasia):</strong> نمو غير طبيعي للأنسجة مثل تشكيل الأورام أو التضخم.</li>
+                                            <li><strong>تثبيط النمو (Hypotrophy):</strong> توقف النمو أو التقزم.</li>
+                                        </ul>
+                                        <div class="practical-value">
+                                            <div class="practical-value-title">
+                                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                            </div>
+                                            <p>
+                                                من الضروري للمهندس الزراعي أن يدرك أن الأعراض الظاهرة قد تتشابه مع أعراض نقص العناصر الغذائية أو الإجهاد البيئي. لذلك، يجب إجراء فحص دقيق للنبات بأكمله (جذور، سيقان، أوراق)، والبحث عن علامات وجود المسبب المرضي نفسه (مثل الأجسام الحجرية أو النمو الفطري) قبل اتخاذ قرار المكافحة. التشخيص الخاطئ قد يؤدي إلى تطبيق مبيد غير فعال، مما يسبب خسارة في الوقت والمال ويزيد من التلوث البيئي.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- طرق مكافحة الأمراض النباتية -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">طرق مكافحة الأمراض النباتية</h4>
+                        <p>
+                            مثل مكافحة الأعشاب، تعتمد مكافحة الأمراض على نهج متكامل (IPM) يجمع بين عدة طرق:
+                        </p>
+                        
+                        <ul class="custom-list">
+                            <li><strong>الحجر الصحي النباتي:</strong> منع دخول مسببات الأمراض وانتشارها.</li>
+                            <li><strong>الطرائق الزراعية (Cultural Practices):</strong> تشمل تناوب المحاصيل، واستخدام بذور سليمة، وتحسين الصرف، وإزالة بقايا النباتات المريضة.</li>
+                            <li><strong>استخدام الأصناف المقاومة:</strong> زراعة أصناف تمتلك مقاومة جينية للمرض.</li>
+                            <li><strong>الطرائق الفيزيائية:</strong> استخدام الماء الساخن لمعاملة البذور لقتل مسببات الأمراض.</li>
+                            <li><strong>مكافحة الحشرات الناقلة للأمراض:</strong> السيطرة على الحشرات التي تنقل الفيروسات والبكتيريا.</li>
+                            <li><strong>المكافحة الكيميائية:</strong> استخدام المبيدات الكيميائية كجزء من البرنامج الوقائي أو العلاجي.</li>
+                        </ul>
+                        
+                        <div class="practical-value">
+                            <div class="practical-value-title">
+                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                            </div>
+                            <p>
+                                يجب أن تكون المكافحة الكيميائية هي الملاذ الأخير أو جزءًا من برنامج مخطط له، وليس الحل الوحيد.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الثاني: مدخل إلى المبيدات الفطرية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-microscope"></i> الفصل الثاني: مدخل إلى المبيدات الفطرية
+                    </h3>
+                    
+                    <p>
+                        تُصنف المبيدات الفطرية بناءً على طريقة عملها وكيفية انتقالها داخل النبات.
+                    </p>
+                    
+                    <!-- تصنيف المبيدات الفطرية -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">تصنيف المبيدات الفطرية</h4>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>حسب طريقة عملها</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <ul class="custom-list">
+                                            <li><strong>المبيدات الفطرية بالملامسة (Contact Fungicides):</strong> تبقى على سطح النبات وتعمل كطبقة واقية لمنع المسبب المرضي من اختراق الأنسجة. تتميز بأنها ذات طيف واسع ونشاط متعدد المواقع (Multi-site activity)، مما يقلل بشكل كبير من خطر تطور المقاومة.</li>
+                                            <li><strong>المبيدات الفطرية الجهازية (Systemic Fungicides):</strong> تُمتص داخل أنسجة النبات وتنتقل عبرها. توفر حماية للجزء الذي تم رشه وكذلك للنمو الجديد. تتميز بخصائص وقائية وعلاجية، ولكنها غالبًا ما تكون ذات نشاط أحادي الموقع (Single-site activity)، مما يجعلها عرضة بشكل كبير لتطور المقاومة.</li>
+                                        </ul>
+                                        <div class="practical-value">
+                                            <div class="practical-value-title">
+                                                <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                            </div>
+                                            <p>
+                                                يُعد فهم العلاقة بين آلية العمل وخطر المقاومة أمرًا بالغ الأهمية. يجب على المهندس الزراعي أن يدمج المبيدات الجهازية (ذات الخصائص العلاجية) مع المبيدات الملامسة (ذات الخصائص الوقائية) في برنامج رش وقائي. هذا النهج يقلل من الضغط على المسبب المرضي ويحافظ على فعالية المبيدات على المدى الطويل.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>استخدامات المبيدات الفطرية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تُستخدم المبيدات الفطرية بطرق متعددة بناءً على نوع المرض والمرحلة التي يتم فيها التطبيق:
+                                        </p>
+                                        <ul class="custom-list">
+                                            <li><strong>معاملة التقاوي (Seed Treatment):</strong> حماية البذور والبادرات من الأمراض التي تنقلها التربة أو تكون محمولة على البذور.</li>
+                                            <li><strong>معاملة التربة (Soil Treatment):</strong> يتم تطبيق المبيد على التربة للقضاء على مسببات الأمراض الموجودة فيها. يمكن أن يكون ذلك عن طريق الغمر بالرش (drenching) أو التطبيق في الخطوط (in-furrow) أثناء الزراعة.</li>
+                                            <li><strong>معاملة المجموع الخضري (Foliar Application):</strong> رش الأوراق والساق لحماية النبات من الأمراض الفطرية التي تصيب الأجزاء العلوية.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الثالث: المبيدات الفطرية غير العضوية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-flask"></i> الفصل الثالث: المبيدات الفطرية غير العضوية
+                    </h3>
+                    
+                    <p>
+                        تُعد هذه المركبات من أقدم المبيدات الفطرية المستخدمة، وتتميز بآليات عملها المتعددة المواقع.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>مركبات النحاس</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>المجموعة:</strong> مركبات غير عضوية.</li>
+                                        <li><strong>الاسم العام:</strong> خليط بوردو (Bordeaux mixture)، وكوزفيت.</li>
+                                        <li><strong>التركيب:</strong> تحتوي على عنصر النحاس.</li>
+                                        <li><strong>الصفات الفيزيائية:</strong> تتميز بقابلية ذوبان منخفضة في الماء.</li>
+                                        <li><strong>السمية للثدييات:</strong> تصنف على أنها ذات سمية معتدلة للثدييات. كما أنها شديدة السمية للكائنات المائية مثل الأسماك واللافقاريات.</li>
+                                        <li><strong>مجال الاستخدام:</strong> تستخدم كمبيدات فطرية وبكتيرية وقائية لمكافحة أمراض مثل اللفحة واللفحة المتأخرة.</li>
+                                        <li><strong>تأثيره:</strong> يعمل النحاس على تعطيل أنظمة الإنزيمات الحيوية داخل خلايا المسبب المرضي.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>مركبات الكبريت</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>المجموعة:</strong> مركبات غير عضوية.</li>
+                                        <li><strong>التركيب:</strong> تتكون من الكبريت العنصري.</li>
+                                        <li><strong>الصفات الفيزيائية:</strong> قابلية ذوبان منخفضة في الماء.</li>
+                                        <li><strong>السمية للثدييات:</strong> تعتبر ذات سمية منخفضة إذا تم تناولها.</li>
+                                        <li><strong>مجال الاستخدام:</strong> مبيد فطري عام يستخدم لمكافحة أمراض مثل البياض الدقيقي والجرب.</li>
+                                        <li><strong>تأثيره:</strong> يعمل بالملامسة والتبخير، ويتميز بخصائصه الوقائية.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>مركبات الزئبق</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        على الرغم من استخدامها في الماضي كمبيدات فطرية، تم حظر مركبات الزئبق على نطاق واسع في جميع أنحاء العالم. هذا الحظر كان ضروريًا بسبب سميتها العالية وطبيعتها البيئية. الزئبق مادة لا تتحلل في البيئة، مما يؤدي إلى تراكمها في التربة والكائنات الحية، ويشكل خطرًا جسيمًا على صحة الإنسان والحيوانات.
+                                    </p>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-info-circle"></i> معلومات تاريخية
+                                        </div>
+                                        <p>
+                                            هذا التطور التاريخي يوضح أن فعالية المبيد لا تبرر خطورته، وأن المعايير البيئية والصحية هي جزء أساسي من أي قرار زراعي.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الرابع: المبيدات الفطرية العضوية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-atom"></i> الفصل الرابع: المبيدات الفطرية العضوية
+                    </h3>
+                    
+                    <p>
+                        تشمل هذه الفئة من المبيدات مركبات متقدمة ذات خصائص كيميائية معقدة.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيدات الفطرية العضوية بالملامسة</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>أمثلة:</strong> كابتان (Captan)، وفولبت (Folpet)، ومانكوزيب (Mancozeb).
+                                    </p>
+                                    <ul class="custom-list">
+                                        <li><strong>الخصائص:</strong> تُعد هذه المبيدات ذات طيف واسع وتعمل بشكل وقائي لمنع العدوى.</li>
+                                        <li><strong>السمية:</strong> مانكوزيب ذو سمية منخفضة للثدييات، ولكنه شديد السمية للأسماك والكائنات المائية.</li>
+                                        <li><strong>إمكانية الخلط:</strong> يمكن خلط مانكوزيب مع مبيدات فطرية أخرى لزيادة الفعالية وتقليل مخاطر المقاومة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيدات الفطرية الجهازية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>أمثلة:</strong> ميتالاكسيل (Metalaxyl) الذي يستخدم لمكافحة الفطريات البيضية، وأزوكسيستروبين (Azoxystrobin) الذي يتميز بفاعليته الواسعة ضد العديد من الأمراض، ودايفينوكونازول (Difenoconazole).
+                                    </p>
+                                    <ul class="custom-list">
+                                        <li><strong>الخصائص:</strong> تُمتص هذه المبيدات داخل النبات وتوفر حماية علاجية. ولكن، كما هو الحال مع المبيدات الجهازية الأخرى، فإنها ذات آلية عمل أحادية الموقع، مما يزيد من احتمالية تطور المقاومة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيدات الفطرية الحيوية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        <strong>مقدمة:</strong> تستخدم هذه المبيدات كائنات حية دقيقة مفيدة (فطريات أو بكتيريا) لمكافحة الأمراض. تُعد بديلًا مستدامًا للمبيدات الكيميائية التقليدية.
+                                    </p>
+                                    <p>
+                                        <strong>آلية العمل:</strong> تعمل المبيدات الحيوية بعدة طرق في آن واحد، مما يجعل من الصعب على مسببات الأمراض تطوير مقاومة ضدها. تشمل هذه الآليات:
+                                    </p>
+                                    <ul class="custom-list">
+                                        <li><strong>التنافس:</strong> تتنافس الكائنات الحية الدقيقة مع مسببات الأمراض على المغذيات والمساحة.</li>
+                                        <li><strong>التضاد (Antibiosis):</strong> تنتج مركبات كيميائية (مثل المضادات الحيوية) تمنع نمو المسبب المرضي.</li>
+                                        <li><strong>التطفل (Parasitism):</strong> تتغذى على المسبب المرضي مباشرة.</li>
+                                        <li><strong>تحفيز المقاومة:</strong> تحفز دفاعات النبات الطبيعية ضد الأمراض، مما يزيد من قدرته على المقاومة.</li>
+                                    </ul>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                        </div>
+                                        <p>
+                                            يُمكن للمهندس الزراعي استخدام المبيدات الحيوية بشكل وقائي كجزء أساسي من برنامج المكافحة المتكاملة، مما يقلل من الحاجة إلى المبيدات الكيميائية ويحافظ على فعاليتها على المدى الطويل.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الفصل الخامس: مبيدات الأمراض البكتيرية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-bacteria"></i> الفصل الخامس: مبيدات الأمراض البكتيرية
+                    </h3>
+                    
+                    <p>
+                        تُعد الأمراض البكتيرية، مثل الذبول البكتيري، من أصعب الأمراض التي يمكن مكافحتها كيميائيًا.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>المبيدات المستخدمة</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ul class="custom-list">
+                                        <li><strong>مركبات النحاس:</strong> تُعتبر مركبات النحاس فعالة ضد الأمراض البكتيرية، حيث تُستخدم عادةً كرش وقائي.</li>
+                                        <li><strong>المبيدات الحيوية:</strong> يمكن لبعض المبيدات الحيوية التي تحتوي على بكتيريا أو فطريات مفيدة أن تكافح الأمراض البكتيرية.</li>
+                                        <li><strong>المضادات الحيوية:</strong> في حالات محددة، مثل مرض اللفحة النارية، يمكن استخدام المضادات الحيوية مثل Tetracycline & Streptomyces.</li>
+                                    </ul>
+                                    <div class="practical-value">
+                                        <div class="practical-value-title">
+                                            <i class="fas fa-lightbulb"></i> نصيحة عملية
+                                        </div>
+                                        <p>
+                                            يُركز نهج المكافحة الفعال للأمراض البكتيرية بشكل كبير على الوقاية، نظرًا لمحدودية الخيارات العلاجية. يجب أن تكون الأولوية القصوى هي الممارسات الزراعية الصحية، مثل استخدام أصناف مقاومة، وتطهير الأدوات، وتناوب المحاصيل، لمنع الإصابة من الأساس.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الجدول -->
+                <div class="subsection">
+                    <h4 class="subsection-title">جدول ملخص</h4>
+                    
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>المبيد (الاسم العام)</th>
+                                <th>المجموعة الكيميائية</th>
+                                <th>آلية العمل (أحادي/متعدد الموقع)</th>
+                                <th>طريقة الانتقال (ملامسة/جهازي)</th>
+                                <th>أنواع الأمراض المستهدفة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>مركبات النحاس</td>
+                                <td>غير عضوية</td>
+                                <td>متعدد المواقع</td>
+                                <td>ملامسة (Contact)</td>
+                                <td>فطريات وبكتيريا</td>
+                            </tr>
+                            <tr>
+                                <td>Azoxystrobin</td>
+                                <td>Strobilurin</td>
+                                <td>أحادي الموقع</td>
+                                <td>جهازي (Systemic)</td>
+                                <td>البياض الزغبي والدقيقي</td>
+                            </tr>
+                            <tr>
+                                <td>Captan</td>
+                                <td>Phthalimide</td>
+                                <td>متعدد المواقع</td>
+                                <td>ملامسة (Contact)</td>
+                                <td>طيف واسع من الفطريات</td>
+                            </tr>
+                            <tr>
+                                <td>Mancozeb</td>
+                                <td>Dithiocarbamate</td>
+                                <td>متعدد المواقع</td>
+                                <td>ملامسة (Contact)</td>
+                                <td>اللفحات والجرب والصدأ</td>
+                            </tr>
+                            <tr>
+                                <td>Metalaxyl</td>
+                                <td>Phenylamide</td>
+                                <td>أحادي الموقع</td>
+                                <td>جهازي (Systemic)</td>
+                                <td>الفطريات البيضية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- خاتمة: دليل المهندس الزراعي في الحقل -->
+            <div class="content-card fade-in" id="conclusion">
+                <h2 class="chapter-title">
+                    <i class="fas fa-user-graduate"></i> خاتمة: دليل المهندس الزراعي في الحقل
+                </h2>
+                
+                <p>
+                    إن دور المهندس الزراعي اليوم يتجاوز كونه مجرد منفذ لبرامج رش. فهو محلل، ومخطط، ومدير لموارد المزرعة، يتخذ قرارات حيوية تؤثر على الإنتاجية، والربحية، والاستدامة البيئية. يستلزم هذا الدور معرفة عميقة بالبيولوجيا، والكيمياء، والبيئة، بالإضافة إلى المهارات التحليلية القوية.
+                </p>
+                
+                <p>
+                    لتحقيق أقصى استفادة من هذه المعرفة، يجب على المهندس الزراعي أن يطبقها عمليًا في الميدان:
+                </p>
+                
+                <div class="stats-container">
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-book-open"></i> قراءة وفهم ملصق المبيد
+                        </div>
+                        <div class="card-content">
+                            <p>يُعد ملصق المبيد هو المرجع الأساسي، حيث يحدد المحاصيل المسموح بها، ونسبة الاستخدام الموصى بها، وفترة الأمان قبل الحصاد، واحتياطات السلامة.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-cloud-sun"></i> أهمية التوقيت والظروف الجوية
+                        </div>
+                        <div class="card-content">
+                            <p>يجب تجنب الرش في درجات الحرارة العالية أو أثناء هبوب رياح قوية لتجنب انجراف الرذاذ وتضرر المحاصيل المجاورة. كما أن معرفة التوقيت المناسب لرش كل نوع من المبيدات يزيد من فعاليتها.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-flask"></i> فهم إمكانية الخلط (Tank Mixing)
+                        </div>
+                        <div class="card-content">
+                            <p>يمكن أن يؤدي خلط المبيدات إلى تفاعلات كيميائية أو فيزيائية تقلل من فعاليتها أو تسبب أضرارًا للمحصول. لتجنب هذه المشكلة، يجب على المهندس الزراعي إجراء "اختبار الجرة" (Jar Test) بكميات صغيرة قبل الرش على نطاق واسع.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-card">
+                        <div class="card-title">
+                            <i class="fas fa-hard-hat"></i> التعامل الآمن مع المبيدات
+                        </div>
+                        <div class="card-content">
+                            <p>تتطلب عملية استخدام المبيدات اتباع إجراءات سلامة صارمة، بما في ذلك ارتداء معدات الحماية الشخصية (PPE)، واتباع إجراءات النظافة الشخصية والميدانية، وتخزين المبيدات بشكل سليم بعيدًا عن متناول الأطفال والأغذية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practical-value">
+                    <div class="practical-value-title">
+                        <i class="fas fa-lightbulb"></i> خلاصة القول
+                    </div>
+                    <p>
+                        إن المعرفة النظرية بخصائص المبيدات لا تكتمل إلا بالتطبيق العملي السليم. من خلال دمج المعرفة العلمية الدقيقة مع الخبرة الميدانية، يمكن للمهندس الزراعي أن يطور استراتيجيات مكافحة فعالة ومستدامة، تزيد من إنتاجية المحاصيل وتحافظ على البيئة وصحة الإنسان.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة الاختبار -->
+        <div id="quiz-page" class="content-page">
+            <div class="content-card fade-in">
+                <h2>اختبار مبيدات الأعشاب والأمراض النباتية</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    اختبر معرفتك في مبيدات الأعشاب والأمراض النباتية من خلال هذا الاختبار الاحترافي المكون من 20 سؤالاً متعدد الخيارات.
+                </p>
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">معلومات الاختبار:</h3>
+                    <ul class="custom-list">
+                        <li>عدد الأسئلة: 20 سؤال</li>
+                        <li>نوع الأسئلة: اختيار من متعدد</li>
+                        <li>مدة الاختبار: 5 دقائق</li>
+                        <li>يجب الإجابة على جميع الأسئلة</li>
+                    </ul>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> بدء الاختبار
+                </button>
+            </div>
+            
+            <div id="quiz-container" class="quiz-container content-card" style="display: none;">
+                <div class="quiz-header">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">05:00</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <span>السؤال <span id="current-question">1</span> من 20</span>
+                            <span id="progress-percentage">5%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question" id="question-text"></div>
+                    <div class="options" id="options-container"></div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-right"></i> السابق
+                    </button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <button class="nav-btn submit-btn" id="submit-btn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> تسليم الاختبار
+                </button>
+            </div>
+            
+            <div id="results-container" class="results-container content-card" style="display: none;">
+                <div class="results-header">
+                    <h2 class="results-title">نتيجة الاختبار</h2>
+                    <div class="score" id="score"></div>
+                    <p id="score-message"></p>
+                </div>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <div class="result-value correct" id="correct-count">0</div>
+                        <div class="result-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value incorrect" id="incorrect-count">0</div>
+                        <div class="result-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="percentage">0%</div>
+                        <div class="result-label">النسبة المئوية</div>
+                    </div>
+                </div>
+                
+                <div class="review-container">
+                    <h3 class="review-title">مراجعة الإجابات</h3>
+                    <div id="review-items"></div>
+                </div>
+                
+                <button class="nav-btn restart-btn" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+            </div>
+        </div>
+        
+        <!-- زر التمرير للأعلى -->
+        <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </div>
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                question: "ما هو التعريف الصحيح للأعشاب الضارة؟",
+                options: [
+                    "أي نبات ينمو في الحقل",
+                    "أي نبات ينمو في مكان أو زمان غير مرغوب فيه، حيث ينافس المحصول الرئيسي على الموارد الأساسية",
+                    "النباتات التي تسبب الأمراض فقط",
+                    "النباتات التي تنمو بسرعة كبيرة"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعرف الأعشاب الضارة بأنها أي نبات ينمو في مكان أو زمان غير مرغوب فيه، حيث ينافس المحصول الرئيسي على الموارد الأساسية مما يؤثر سلبًا على إنتاجيته."
+            },
+            {
+                question: "ما هي نسبة الخسائر السنوية في محصولي الذرة وفول الصويا في حالة ترك الأعشاب الضارة دون مكافحة؟",
+                options: [
+                    "10 مليار دولار",
+                    "25 مليار دولار",
+                    "43 مليار دولار",
+                    "60 مليار دولار"
+                ],
+                correctAnswer: 2,
+                explanation: "تشير الأبحاث إلى أن الخسائر السنوية في محصولي الذرة وفول الصويا وحدهما قد تصل إلى 43 مليار دولار في الولايات المتحدة وكندا في حالة ترك الأعشاب الضارة دون مكافحة."
+            },
+            {
+                question: "ما هي نسبة الانخفاض في غلة الذرة بسبب منافسة الأعشاب الضارة؟",
+                options: [
+                    "20%",
+                    "30%",
+                    "40%",
+                    "52%"
+                ],
+                correctAnswer: 3,
+                explanation: "تتنافس الأعشاب الضارة مع المحاصيل على ضوء الشمس، والرطوبة، والمغذيات في التربة، مما يؤدي إلى انخفاض حاد في الغلة يمكن أن يصل إلى 52% في الذرة و 49.5% في فول الصويا."
+            },
+            {
+                question: "ما هي الطريقة الأكثر أهمية على المدى الطويل في إدارة الأعشاب؟",
+                options: [
+                    "المكافحة الكيميائية",
+                    "المكافحة الوقائية",
+                    "المكافحة الميكانيكية",
+                    "المكافحة الحيوية"
+                ],
+                correctAnswer: 1,
+                explanation: "تعتمد المكافحة الوقائية على منع دخول الأعشاب الضارة إلى الحقل أو منعها من التكاثر. تعتبر هذه الطريقة هي الأكثر أهمية على المدى الطويل في إدارة الحشائش."
+            },
+            {
+                question: "ما هي مبيدات الأعشاب التي تقتل الأجزاء التي تلامسها فقط من النبات؟",
+                options: [
+                    "المبيدات الجهازية",
+                    "المبيدات الانتقائية",
+                    "المبيدات العامة",
+                    "مبيدات الملامسة"
+                ],
+                correctAnswer: 3,
+                explanation: "مبيدات الملامسة (Contact Herbicides) تقتل الأجزاء التي تلامسها فقط من النبات. لا تنتقل هذه المبيدات داخل النبات، وتسبب أضرارًا مرئية خلال ساعات من التطبيق."
+            },
+            {
+                question: "ما هي المجموعة الكيميائية التي ينتمي إليها مبيد الجلايفوسيت؟",
+                options: [
+                    "منظمات النمو الهرمونية",
+                    "مثبطات الأحماض الأمينية",
+                    "مدمرات أغشية الخلايا",
+                    "مثبطات نمو السيقان"
+                ],
+                correctAnswer: 1,
+                explanation: "الجلايفوسيت (Glyphosate) ينتمي إلى مجموعة مثبطات الأحماض الأمينية (Amino acid inhibitor). يعمل على تثبيط إنزيمات إنتاج الأحماض الأمينية، مما يمنع نمو النبات ويؤدي إلى موته ببطء."
+            },
+            {
+                question: "ما هو مفهوم 'عمر النصف' (Half-life) فيما يتعلق بمبيدات الأعشاب؟",
+                options: [
+                    "الوقت اللازم لتفعيل المبيد بعد الرش",
+                    "الوقت اللازم لتحلل 50% من الكمية الأصلية للمبيد في التربة",
+                    "الوقت الذي يبقى فيه المبيد فعالاً على النبات",
+                    "الوقت الذي يبدأ فيه المبيد بالعمل"
+                ],
+                correctAnswer: 1,
+                explanation: "يُعبر عن استمرارية المبيدات في التربة بمفهوم عمر النصف (Half-life)، وهو الوقت اللازم لتحلل 50% من الكمية الأصلية للمبيد في التربة."
+            },
+            {
+                question: "ما هو عمر النصف التقريبي لمبيد الأترازين في التربة؟",
+                options: [
+                    "1-2 أسابيع",
+                    "3-6 أشهر",
+                    "1-2 سنوات",
+                    "أكثر من 3 سنوات"
+                ],
+                correctAnswer: 1,
+                explanation: "يتمتع الأترازين بعمر نصف يتراوح بين 3 إلى 6 أشهر في التربة. يجب على المهندس الزراعي أن يراعي هذه المدة لتجنب التأثير المتبقي على المحاصيل اللاحقة."
+            },
+            {
+                question: "ما هي المشكلة الرئيسية التي تنتج عن الاعتماد المفرط على مبيدات ذات آلية عمل واحدة؟",
+                options: [
+                    "زيادة تكلفة المبيدات",
+                    "تقليل فعالية المبيد على المدى القصير",
+                    "تطور مقاومة الأعشاب للمبيد",
+                    "زيادة الحاجة إلى الأسمدة"
+                ],
+                correctAnswer: 2,
+                explanation: "تطور مقاومة الأعشاب هو نتيجة مباشرة للاعتماد المفرط على مبيدات ذات آلية عمل واحدة. فمثلاً، أدت فعالية الجلايفوسيت في البداية إلى استخدامه على نطاق واسع، مما أدى إلى ظهور سلالات من الأعشاب الضارة المقاومة لهذه المادة."
+            },
+            {
+                question: "ما هو تأثير مبيد 2,4-D على النبات؟",
+                options: [
+                    "يثبط إنتاج الأحماض الأمينية",
+                    "يسبب نموًا غير متحكم به وتشويهًا في الأوراق والسيقان",
+                    "يدمر أغشية الخلايا",
+                    "يمنع نمو الجذور"
+                ],
+                correctAnswer: 1,
+                explanation: "يعمل 2,4-D كمنظم نمو اصطناعي، يسبب نموًا غير متحكم به وتشويهًا في الأوراق والسيقان، مما يؤدي إلى موت النبات."
+            },
+            {
+                question: "ما هو تعريف المرض النباتي؟",
+                options: [
+                    "أي حالة غير طبيعية في النبات ناتجة عن عوامل حية أو غير حية",
+                    "أي تلف يصيب أوراق النبات فقط",
+                    "أي حالة تسبب موت النبات فوراً",
+                    "أي مرض يسببه الفطريات فقط"
+                ],
+                correctAnswer: 0,
+                explanation: "يُعرَّف المرض النباتي بأنه أي حالة غير طبيعية في النبات ناتجة عن عوامل حية (معدية) مثل الفطريات، البكتيريا، أو الفيروسات، أو عوامل غير حية (فسيولوجية) مثل نقص العناصر الغذائية أو الإجهاد البيئي."
+            },
+            {
+                question: "ما هي نسبة الخسائر في المحاصيل الرئيسية بسبب مسببات الأمراض والآفات؟",
+                options: [
+                    "10%",
+                    "20%",
+                    "30%",
+                    "40%"
+                ],
+                correctAnswer: 3,
+                explanation: "تشكل الأمراض النباتية تهديدًا خطيرًا للأمن الغذائي العالمي. تشير التقديرات إلى أن مسببات الأمراض والآفات تتسبب في خسائر تصل إلى 40% من الغلة في المحاصيل الرئيسية مثل القمح، والأرز، والذرة."
+            },
+            {
+                question: "ما هو أحد الأمثلة التاريخية على الآثار الكارثية للأمراض النباتية؟",
+                options: [
+                    "مجاعة القمح في روسيا",
+                    "مجاعة البطاطس الأيرلندية عام 1845",
+                    "مجاعة الأرز في آسيا",
+                    "مجاعة الذرة في أفريقيا"
+                ],
+                correctAnswer: 1,
+                explanation: "يمكن للأمراض النباتية أن يكون لها آثار كارثية، كما يتضح من مجاعة البطاطس الأيرلندية عام 1845، التي كانت ناتجة عن مرض اللفحة المتأخرة."
+            },
+            {
+                question: "ما هي الأعراض التي تظهر على النباتات المصابة بالأمراض؟",
+                options: [
+                    "تغير اللون فقط",
+                    "التموت الموضعي والذبول فقط",
+                    "التعفن فقط",
+                    "تغير اللون، والتموت الموضعي، والذبول، والتعفن، واضطرابات النمو"
+                ],
+                correctAnswer: 3,
+                explanation: "تتنوع أعراض الأمراض التي تظهر على النباتات المريضة وتشمل: تغير اللون، والتموت الموضعي (مثل اللفحة والأنثراكنوز)، والذبول، والتعفن، واضطرابات النمو (مثل التضخم أو التقزم)."
+            },
+            {
+                question: "ما هو الفرق الرئيسي بين المبيدات الفطرية بالملامسة والمبيدات الفطرية الجهازية؟",
+                options: [
+                    "المبيدات بالملامسة أرخص سعراً",
+                    "المبيدات الجهازية تبقى على سطح النبات بينما المبيدات بالملامسة تمتص داخل الأنسجة",
+                    "المبيدات بالملامسة تبقى على سطح النبات بينما المبيدات الجهازية تمتص داخل الأنسجة",
+                    "لا يوجد فرق بينهما"
+                ],
+                correctAnswer: 2,
+                explanation: "المبيدات الفطرية بالملامسة (Contact Fungicides) تبقى على سطح النبات وتعمل كطبقة واقية. أما المبيدات الفطرية الجهازية (Systemic Fungicides) فتُمتص داخل أنسجة النبات وتنتقل عبرها."
+            },
+            {
+                question: "ما هي ميزة المبيدات الفطرية بالملامسة من حيث خطر المقاومة؟",
+                options: [
+                    "تزيد من خطر تطور المقاومة",
+                    "تقلل بشكل كبير من خطر تطور المقاومة لأنها ذات نشاط متعدد المواقع",
+                    "لا علاقة لها بخطر المقاومة",
+                    "تسبب المقاومة دائماً"
+                ],
+                correctAnswer: 1,
+                explanation: "تتميز المبيدات الفطرية بالملامسة بأنها ذات طيف واسع ونشاط متعدد المواقع (Multi-site activity)، مما يقلل بشكل كبير من خطر تطور المقاومة."
+            },
+            {
+                question: "ما هي المشكلة الرئيسية في المبيدات الفطرية الجهازية؟",
+                options: [
+                    "فعاليتها المنخفضة",
+                    "تكلفتها العالية",
+                    "غالبًا ما تكون ذات نشاط أحادي الموقع، مما يجعلها عرضة بشكل كبير لتطور المقاومة",
+                    "صعوبة استخدامها"
+                ],
+                correctAnswer: 2,
+                explanation: "المبيدات الفطرية الجهازية تتميز بخصائص وقائية وعلاجية، ولكنها غالبًا ما تكون ذات نشاط أحادي الموقع (Single-site activity)، مما يجعلها عرضة بشكل كبير لتطور المقاومة."
+            },
+            {
+                question: "لماذا تم حظر مركبات الزئبق كمبيدات فطرية؟",
+                options: [
+                    "لأنها غير فعالة",
+                    "لأنها باهظة الثمن",
+                    "بسبب سميتها العالية وطبيعتها البيئية، حيث لا تتحلل في البيئة",
+                    "لأنها صعبة الاستخدام"
+                ],
+                correctAnswer: 2,
+                explanation: "تم حظر مركبات الزئبق على نطاق واسع في جميع أنحاء العالم بسبب سميتها العالية وطبيعتها البيئية. الزئبق مادة لا تتحلل في البيئة، مما يؤدي إلى تراكمها في التربة والكائنات الحية."
+            },
+            {
+                question: "ما هي آلية عمل المبيدات الفطرية الحيوية؟",
+                options: [
+                    "تعمل بطريقة واحدة فقط",
+                    "تعمل بعدة طرق في آن واحد، مما يجعل من الصعب على مسببات الأمراض تطوير مقاومة ضدها",
+                    "تعمل فقط عن طريق التنافس",
+                    "تعمل فقط عن طريق التضاد"
+                ],
+                correctAnswer: 1,
+                explanation: "تعمل المبيدات الحيوية بعدة طرق في آن واحد، مما يجعل من الصعب على مسببات الأمراض تطوير مقاومة ضدها. تشمل هذه الآليات: التنافس، والتضاد، والتطفل، وتحفيز المقاومة."
+            },
+            {
+                question: "ما هو أهم عنصر في مكافحة الأمراض البكتيرية؟",
+                options: [
+                    "العلاج الكيميائي فقط",
+                    "الوقاية، نظرًا لمحدودية الخيارات العلاجية",
+                    "الحرث العميق",
+                    "زيادة الأسمدة"
+                ],
+                correctAnswer: 1,
+                explanation: "يُركز نهج المكافحة الفعال للأمراض البكتيرية بشكل كبير على الوقاية، نظرًا لمحدودية الخيارات العلاجية. يجب أن تكون الأولوية القصوى هي الممارسات الزراعية الصحية لمنع الإصابة من الأساس."
+            },
+            {
+                question: "ما هو أهم عنصر يجب أن يركز عليه المهندس الزراعي عند استخدام المبيدات؟",
+                options: [
+                    "التكلفة فقط",
+                    "الفعالية فقط",
+                    "دمج المعرفة العلمية الدقيقة مع الخبرة الميدانية لضمان الاستخدام الآمن والفعال",
+                    "سرعة التطبيق فقط"
+                ],
+                correctAnswer: 2,
+                explanation: "إن المعرفة النظرية بخصائص المبيدات لا تكتمل إلا بالتطبيق العملي السليم. من خلال دمج المعرفة العلمية الدقيقة مع الخبرة الميدانية، يمكن للمهندس الزراعي أن يطور استراتيجيات مكافحة فعالة ومستدامة."
+            }
+        ];
+        
+        // متغيرات الحالة
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let timer;
+        let timeRemaining = 300; // 5 دقائق بالثواني
+        
+        // إعداد الخلفية ثلاثية الأبعاد
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0xf5f9f5, 1);
+            
+            // إنشاء أوراق شجر عائمة
+            const leaves = [];
+            const leafGeometry = new THREE.SphereGeometry(0.5, 6, 6);
+            
+            for (let i = 0; i < 50; i++) {
+                const leafMaterial = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(Math.random() * 0.2 + 0.4, Math.random() * 0.4 + 0.5, 0.2),
+                    transparent: true,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+                
+                const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                leaf.position.x = Math.random() * 100 - 50;
+                leaf.position.y = Math.random() * 100 - 50;
+                leaf.position.z = Math.random() * 30 - 15;
+                
+                leaf.rotation.x = Math.random() * Math.PI;
+                leaf.rotation.y = Math.random() * Math.PI;
+                
+                leaf.userData = {
+                    rotationSpeed: Math.random() * 0.01 + 0.005,
+                    floatSpeed: Math.random() * 0.01 + 0.005,
+                    floatRange: Math.random() * 2 + 1
+                };
+                
+                leaves.push(leaf);
+                scene.add(leaf);
+            }
+            
+            camera.position.z = 30;
+            
+            // حركة الأوراق
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                leaves.forEach(leaf => {
+                    leaf.rotation.x += leaf.userData.rotationSpeed;
+                    leaf.rotation.y += leaf.userData.rotationSpeed;
+                    leaf.position.y += Math.sin(Date.now() * leaf.userData.floatSpeed) * 0.01;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // التعامل مع تغيير حجم الشاشة
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // عرض الصفحة المحددة
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.content-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إزالة النشط من جميع أزرار التنقل
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // عرض الصفحة المحددة
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // تفعيل زر التنقل المحدد
+            event.target.classList.add('active');
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إذا كانت صفحة المحتوى، قم بتهيئة الرسم البياني
+            if (pageId === 'home') {
+                initPestsChart();
+            }
+        }
+        
+        // عرض قسم معين في صفحة المحتوى
+        function showSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // إضافة تأثير تمييز للقسم
+            section.style.transition = 'all 0.5s ease';
+            section.style.transform = 'scale(1.02)';
+            section.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.2)';
+            
+            setTimeout(() => {
+                section.style.transform = 'scale(1)';
+                section.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }, 1000);
+        }
+        
+        // تبديل الأكورديون
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('.accordion-icon');
+            
+            // إغلاق جميع العناصر الأخرى
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(accItem => {
+                if (accItem !== item) {
+                    accItem.classList.remove('active');
+                    accItem.querySelector('.accordion-content').style.maxHeight = '0';
+                }
+            });
+            
+            // تبديل العنصر الحالي
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0';
+            }
+        }
+        
+        // تهيئة رسم بياني للآفات
+        function initPestsChart() {
+            const ctx = document.getElementById('pestsChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['الأعشاب الضارة', 'الأمراض الفطرية', 'الأمراض البكتيرية', 'الآفات الحشرية', 'الفيروسات'],
+                    datasets: [{
+                        label: 'نسبة الخسائر في المحاصيل (%)',
+                        data: [25, 30, 15, 20, 10],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(153, 102, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'نسبة الخسائر في المحاصيل بسبب الآفات المختلفة',
+                            font: {
+                                size: 16,
+                                family: "'Tajawal', sans-serif"
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 40,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // بدء الاختبار
+        function startQuiz() {
+            // إخفاء معلومات الاختبار وعرض حاوية الاختبار
+            document.querySelector('#quiz-page > .content-card').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            // تهيئة إجابات المستخدم
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // عرض السؤال الأول
+            showQuestion();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+        
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // عرض السؤال الحالي
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('progress-percentage').textContent = `${Math.round(progress)}%`;
+            
+            // عرض الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').style.display = currentQuestion === questions.length - 1 ? 'none' : 'flex';
+            document.getElementById('submit-btn').style.display = currentQuestion === questions.length - 1 ? 'block' : 'none';
+        }
+        
+        // اختيار إجابة
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // تحديث واجهة المستخدم
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                if (i === index) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+        
+        // العودة للسؤال السابق
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+        
+        // تسليم الاختبار
+        function submitQuiz() {
+            // التحقق من أن جميع الأسئلة تمت الإجابة عليها
+            if (userAnswers.includes(null)) {
+                Swal.fire({
+                    title: 'تنبيه',
+                    text: 'يجب الإجابة على جميع الأسئلة قبل تسليم الاختبار',
+                    icon: 'warning',
+                    confirmButtonText: 'موافق',
+                    confirmButtonColor: '#2e7d32'
+                });
+                return;
+            }
+            
+            // إيقاف المؤقت
+            clearInterval(timer);
+            
+            // حساب النتائج
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const incorrectCount = questions.length - correctCount;
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            // عرض صفحة النتائج
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+            
+            // عرض النتائج
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `${correctCount}/${questions.length}`;
+            scoreElement.className = percentage >= 60 ? 'score pass' : 'score fail';
+            
+            document.getElementById('score-message').textContent = 
+                percentage >= 60 ? 'تهانينا! لقد نجحت في الاختبار' : 'للأسف! لم تنجح في الاختبار، حاول مرة أخرى';
+            
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // عرض مراجعة الإجابات
+            const reviewContainer = document.getElementById('review-items');
+            reviewContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correctAnswer;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                let optionsHtml = '';
+                question.options.forEach((option, i) => {
+                    let optionClass = '';
+                    if (i === question.correctAnswer) {
+                        optionClass = 'correct-answer';
+                    } else if (i === userAnswers[index] && !isCorrect) {
+                        optionClass = 'user-answer';
+                    }
+                    
+                    optionsHtml += `
+                        <div class="review-option ${optionClass}">
+                            ${String.fromCharCode(65 + i)}. ${option}
+                        </div>
+                    `;
+                });
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">
+                        ${index + 1}. ${question.question}
+                    </div>
+                    <div class="review-options">
+                        ${optionsHtml}
+                    </div>
+                    <div class="review-explanation">
+                        <strong>الشرح:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+        
+        // إعادة الاختبار
+        function restartQuiz() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 0;
+            userAnswers = [];
+            timeRemaining = 300;
+            
+            // إخفاء صفحة النتائج وعرض معلومات الاختبار
+            document.getElementById('results-container').style.display = 'none';
+            document.querySelector('#quiz-page > .content-card').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'none';
+        }
+        
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // إظهار/إخفاء زر التمرير للأعلى
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollButton = document.getElementById('scroll-top');
+            
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            init3DBackground();
+            initPestsChart();
+        };
+    </script>
+</body>
+</html>
